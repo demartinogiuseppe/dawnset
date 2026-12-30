@@ -1,0 +1,28 @@
+# dipendenze (npm install le ricrea)
+node_modules/
+
+# risultati dei test e cache
+selftest-out/
+
+# installatore (npm run dist)
+dist/
+.ruff_cache/
+__pycache__/
+*.part
+
+# file intermedi della compilazione del motore (si tiene solo dawnset-audio.exe, che serve per avviare l'app)
+native/build/*.obj
+native/build/*.lib
+native/build/*.exp
+native/spike/*.obj
+native/spike/*.exe
+
+# archivio di Rubber Band: i sorgenti estratti sono in native/third_party/rubberband-4.0.0
+native/third_party/*.tar.bz2
+
+# output di compilazione dei binding .NET di Rubber Band (si rigenerano con dotnet build)
+obj/
+bin/
+
+# appunti di lavoro dei piani (non fanno parte del progetto)
+.superpowers/

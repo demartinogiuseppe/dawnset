@@ -1,0 +1,76 @@
+{
+  "name": "dawnset",
+  "productName": "Dawnset",
+  "version": "1.0.0",
+  "description": "Dawnset - software DJ a quattro deck per brani locali, Audius e Jamendo",
+  "author": "G. De Martino",
+  "main": "main.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "selftest": "node scripts/start.js --selftest",
+    "test": "node test/bpm.test.js && node test/flexgrid.test.js && node test/mixxx-map.test.js && node test/mixxx-scripts.test.js && node test/hid-mk1.test.js && node test/automix.test.js && node test/mix.test.js && node test/mix-cli.test.js && node test/auto-level.test.js && node test/sections.test.js && node test/library-store.test.js && node test/tags-setlist.test.js && node test/smart-suggest.test.js && node test/import.test.js && node test/import-dj.test.js && node test/streaming.test.js && node test/onboarding.test.js && node test/hotcues.test.js && node test/stems-install.test.js && node test/tools-install.test.js && node test/session-store.test.js && node test/session.test.js && node test/package-files.test.js && node test/ytdlp-choice.test.js && node test/source-zip.test.js && node test/marchi.test.js && node test/data-move.test.js && node test/dawnset.test.js && node test/privacy.test.js && node test/origine.test.js && node test/rifiniture.test.js && node test/tasti.test.js && node test/primo-piano.test.js && node test/lingue.test.js && node test/pubblicazione.test.js",
+    "build:engine": "native\\build.bat",
+    "dist": "node scripts/source-zip.js && electron-builder --win --publish never"
+  },
+  "license": "GPL-2.0-or-later",
+  "devDependencies": {
+    "electron": "^45.1.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  },
+  "build": {
+    "appId": "app.dawnset",
+    "asar": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "updater.js",
+      "library-store.js",
+      "track-tags.js",
+      "stems-install.js",
+      "tools-install.js",
+      "streaming-main.js",
+      "data-move.js",
+      "session-store.js",
+      "ytdlp-choice.js",
+      "focus-guard.js",
+      "i18n-main.js",
+      "renderer/**/*",
+      "tools/stems.py",
+      "tools/mix-analyze.mjs",
+      "native/build/dawnset-audio.exe",
+      "build/icon.ico",
+      "README.md",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "PRIVACY.md",
+      "PRIVACY.en.md"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "artifactName": "Dawnset-Setup-${version}.${ext}",
+      "installerLanguages": [
+        "it_IT",
+        "en_US",
+        "es_ES",
+        "fr_FR",
+        "de_DE"
+      ],
+      "displayLanguageSelector": true,
+      "include": "build/installer.nsh"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "demartinogiuseppe",
+      "repo": "dawnset"
+    }
+  }
+}

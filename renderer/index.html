@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://i.ytimg.com; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; worker-src 'self' blob:; connect-src 'self'">
+  <title>Dawnset</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/boot.js"></script>
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark"></span>DAWN<b>SET</b></div>
+    <div class="top-status" id="status-text"></div>
+    <div class="top-actions">
+      <div id="deck-count" role="group" title="Quanti deck mostrare: 2 = A e B · 3 = anche C · 4 = anche D. Un deck nascosto si svuota">DECK <button class="tbtn" data-n="2">2</button><button class="tbtn" data-n="3">3</button><button class="tbtn" data-n="4">4</button></div>
+      <button id="btn-rec" class="tbtn rec" title="Registra il mix"><span class="dot"></span>REC <span id="rec-time"></span></button>
+      <button id="btn-mix" class="tbtn" title="Impara dai mix: leggi le mosse del DJ in un mix registrato (ripremi per tornare alla console)">Impara dai mix</button>
+      <button id="btn-video-ext" class="tbtn" title="Finestra video per proiettore / secondo schermo">Video esterno</button>
+      <button id="btn-cmdlog" class="tbtn" title="Finestra dei comandi ricevuti dalle console e eseguiti da Dawnset">Comandi</button>
+      <button id="btn-settings" class="tbtn" title="Uscite audio, preascolto e impostazioni">Audio e impostazioni</button>
+    </div>
+  </header>
+
+  <section id="waves">
+    <div class="wave-row a"><span class="wave-tag">A</span><canvas id="wave-A"></canvas></div>
+    <div class="wave-row b"><span class="wave-tag">B</span><canvas id="wave-B"></canvas></div>
+    <div id="am-panel" class="hidden" aria-live="polite"></div>
+    <div id="mix-panel" class="hidden" aria-live="polite"></div>
+  </section>
+  <div class="split h" data-var="--h-waves" data-sign="1" data-min="60" data-max="420" data-measure="#waves" title="Trascina: altezza delle forme d'onda · doppio clic: predefinita"></div>
+
+  <main id="console">
+    <section class="deck deck-c" id="deck-C"></section>
+    <section class="deck deck-a" id="deck-A"></section>
+    <section id="mixer"></section>
+    <div class="split v" data-var="--w-mix" data-sign="1" data-min="440" data-max="760" data-measure="#mixer" title="Trascina: larghezza del mixer (i deck si dividono il resto) · doppio clic: predefinita"></div>
+    <section class="deck deck-b" id="deck-B"></section>
+    <section class="deck deck-d" id="deck-D"></section>
+  </main>
+  <div class="split h" data-var="--h-bottom" data-sign="-1" data-min="120" data-max="560" data-measure="#bottom" title="Trascina: altezza della libreria e dei pad · doppio clic: predefinita"></div>
+
+  <footer id="bottom">
+    <section id="browser" class="panel">
+      <div class="tabs">
+        <button class="tab active" data-tab="library">Libreria</button>
+        <button class="tab" data-tab="youtube" hidden>YouTube</button>
+        <button class="tab" data-tab="audius">Audius</button>
+        <button class="tab" data-tab="jamendo">Jamendo</button>
+      </div>
+      <div class="tab-body" id="tab-library"></div>
+      <div class="tab-body hidden" id="tab-youtube"></div>
+      <div class="tab-body hidden" id="tab-audius"></div>
+      <div class="tab-body hidden" id="tab-jamendo"></div>
+    </section>
+    <div class="split v" data-var="--w-br" data-sign="1" data-min="260" data-max="1400" data-measure="#browser" title="Trascina: larghezza della libreria · doppio clic: predefinita"></div>
+    <section id="pads-panel" class="panel">
+      <div class="tabs">
+        <button class="ptab active" data-view="sampler">Sampler</button>
+        <button class="ptab" data-view="sequencer">Sequencer</button>
+      </div>
+      <div class="pview" id="sampler"></div>
+      <div class="pview hidden" id="sequencer"></div>
+    </section>
+    <div class="split v" data-var="--w-pads" data-sign="1" data-min="200" data-max="700" data-measure="#pads-panel" title="Trascina: larghezza dei pad · doppio clic: predefinita"></div>
+    <section id="video" class="panel"></section>
+  </footer>
+
+  <section id="mix-view" class="hidden"></section>
+
+  <dialog id="settings"></dialog>
+  <div id="toast"></div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+# Escluso dallo zip del sorgente e dal repository pubblico (git archive): appunti di lavoro interni
+docs/ export-ignore
+# non servono a compilare né a usare Dawnset: un vecchio esperimento sulla latenza e le bozze dell'icona
+# (le rifà grafica/genera.py, che resta)
+native/spike/ export-ignore
+grafica/icone/ export-ignore
+grafica/tavola-icone.png export-ignore
+# il video del README (musica Mixkit, fuori dalla GPL): nel repository pubblico sì, nello zip del sorgente no.
+# Il repository pubblico si fa con git archive più i file di media/ copiati a parte
+media/ export-ignore
