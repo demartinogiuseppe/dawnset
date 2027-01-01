@@ -47,6 +47,7 @@ const head = read('README.md').split('## Getting started')[0];
 // GitHub mostra il lettore solo per un allegato (user-attachments) scritto da solo su una riga
 check('README: video con il lettore di GitHub, prima di «Getting started»', /^https:\/\/github\.com\/user-attachments\/assets\/0511fd63-c43c-494b-86bc-6cb3767d4ac3$/m.test(head));
 check('README: crediti della musica accanto al video', /House Vibez/.test(head) && head.includes('media/CREDITS.md'));
+check('README: link al canale YouTube prima di «Getting started»', head.includes('(https://www.youtube.com/@DawnsetDJ)'));
 
 if (fails) { console.log(`\n${fails} prove fallite`); process.exit(1); }
 console.log('\npubblicazione: tutto OK');

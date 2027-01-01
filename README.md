@@ -8,6 +8,8 @@ https://github.com/user-attachments/assets/0511fd63-c43c-494b-86bc-6cb3767d4ac3
 
 *Video music: "House Vibez" by Lily J (Mixkit). Sound effects from Freesound (CC0). The video is not covered by the GPL: see [media/CREDITS.md](media/CREDITS.md).*
 
+More videos on the YouTube channel: [@DawnsetDJ](https://www.youtube.com/@DawnsetDJ)
+
 ## Getting started
 
 - **With the installer** (`Dawnset-Setup-<version>.exe`): it installs for the current user only, without administrator rights. It is not signed, so Windows SmartScreen may show "Windows protected your PC": *More info → Run anyway*. Dawnset downloads ffmpeg and STEMS when they are needed (see below).
